@@ -53,6 +53,13 @@ def parse_args() -> argparse.Namespace:
         default=2,
         help="Update plot every N frames",
     )
+    parser.add_argument(
+        "--flip-vertical",
+        type=int,
+        choices=[0, 1],
+        default=1,
+        help="Flip the image vertically (0 or 1). Default: 1",
+    )
     return parser.parse_args()
 
 
@@ -140,6 +147,9 @@ def main() -> int:
             if not ret or frame is None:
                 print("Failed to read frame", file=sys.stderr)
                 break
+
+            if args.flip_vertical == 1:
+                frame = cv2.flip(frame, 0)
 
             gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
             metric = focus_metric(gray)

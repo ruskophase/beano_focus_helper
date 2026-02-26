@@ -37,7 +37,8 @@ Common options:
 python3 beano_focus_helper.py \
   --camera-id 1 \
   --width 1920 --height 1080 --fps 30 \
-  --avg-frames 7 --plot-points 300 --plot-update 2
+  --avg-frames 7 --plot-points 300 --plot-update 2 \
+  --flip-vertical 1
 ```
 
 Controls:
@@ -46,6 +47,7 @@ Controls:
 ## Notes
 
 - If you have multiple cameras, use `--camera-id 0` or `--camera-id 1`.
+- Vertical flip is enabled by default (`--flip-vertical 1`).
 - If the plot window does not appear, ensure you have a full desktop session
   and `python3-tk` installed.
 - For CSI cameras, Picamera2 is preferred. The app will use it automatically
